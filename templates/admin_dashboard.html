@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+    <h2>Admin Dashboard</h2>
+    <a href="/logout">Logout</a>
+
+    <h3>Add New Project</h3>
+    <form action="/add_project" method="POST">
+        <input type="text" name="title" placeholder="Title" required><br><br>
+        <input type="text" name="description" placeholder="Description"><br><br>
+        <input type="text" name="location" placeholder="Location"><br><br>
+        <input type="text" name="required_skills" placeholder="Required Skills"><br><br>
+        <button type="submit">Add Project</button>
+    </form>
+
+    <hr>
+
+    <h3>Applications</h3>
+    {% for app in applications %}
+        <p>{{ app.volunteer_name }} applied for {{ app.project_title }}</p>
+    {% endfor %}
+
+</body>
+</html>

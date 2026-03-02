@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Connect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Community Connect</h1>
+
+    <!-- Volunteer Section -->
+    <div class="card">
+        <h2>Register Volunteer</h2>
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="skills" placeholder="Skills">
+        <input type="text" id="location" placeholder="Location">
+        <button onclick="registerVolunteer()">Register</button>
+    </div>
+
+    <!-- Project Section -->
+    <div class="card">
+        <h2>Add Project</h2>
+        <input type="text" id="projectTitle" placeholder="Project Title">
+        <input type="text" id="projectDescription" placeholder="Description">
+        <input type="text" id="projectLocation" placeholder="Location">
+        <input type="text" id="projectSkills" placeholder="Required Skills">
+        <button onclick="addProject()">Add Project</button>
+    </div>
+
+    <!-- Apply Section -->
+    <div class="card">
+        <h2>Apply to Project</h2>
+        <select id="volunteerSelect"></select>
+        <select id="projectSelect"></select>
+        <button onclick="applyToProject()">Apply</button>
+    </div>
+
+    <!-- Lists Section -->
+    <div class="card">
+        <h2>Volunteers</h2>
+        <button onclick="loadVolunteers()">Refresh</button>
+        <ul id="volunteerList"></ul>
+    </div>
+
+    <div class="card">
+        <h2>Projects</h2>
+        <button onclick="loadProjects()">Refresh</button>
+        <ul id="projectList"></ul>
+    </div>
+
+    <div class="card">
+        <h2>Applications</h2>
+        <button onclick="loadApplications()">Refresh</button>
+        <ul id="applicationList"></ul>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

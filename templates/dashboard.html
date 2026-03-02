@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volunteer Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+
+        .navbar {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            padding: 8px;
+            margin-right: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .search-box button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .project-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .project-card h4 {
+            margin: 0 0 8px 0;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .apply-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>Volunteer Dashboard</div>
+    <div>
+        Welcome {{ session.name }} |
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="search-box">
+        <form method="GET" action="/dashboard">
+            <input type="text" name="location"
+                   placeholder="Search by Location"
+                   value="{{ request.args.get('location', '') }}">
+
+            <input type="text" name="skill"
+                   placeholder="Search by Skill"
+                   value="{{ request.args.get('skill', '') }}">
+
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <h3>Available Projects</h3>
+
+    {% if projects %}
+        {% for project in projects %}
+            <div class="project-card">
+                <h4>{{ project.title }}</h4>
+                <p>{{ project.description }}</p>
+                <p><strong>Location:</strong> {{ project.location }}</p>
+                <p><strong>Required Skills:</strong> {{ project.required_skills }}</p>
+                <a class="apply-btn" href="/apply/{{ project.id }}">Apply</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No projects found.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
